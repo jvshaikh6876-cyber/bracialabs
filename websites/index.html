@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bracialabs – Websites</title>
+<meta name="description" content="Fast, modern landing pages for local US businesses. Fixed prices, live in about 5 days.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, plain-spoken studio talking to busy owners
+   IDEA: a printed job board / timetable of work, prices and steps
+   PICTURE: three real demo sites fanned out as browser windows
+   COLOUR and TYPE: white, black, signal red; Archivo wide 800 + Archivo
+   LAYOUT: strict left edge, thick top rules, big hanging numerals */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f2f2f2);--mute:light-dark(#5c5c5c,#a8a8a8);--line:light-dark(#111111,#f2f2f2);--soft:light-dark(#f2f2f2,#1a1a1a);--red:#e4002b;--card:light-dark(#ffffff,#161616)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,6vw,72px)}
+h2{font-size:clamp(32px,4vw,52px)}
+h3{font-size:22px}
+p{margin:0}
+.lede{font-size:19px;color:var(--mute);max-width:560px}
+.rule{border-top:6px solid var(--line);padding-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;font-weight:700;text-decoration:none;border:2px solid var(--ink);font-size:16px;cursor:pointer;font-family:inherit}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--line)}
+.nav{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{font-weight:900;font-stretch:125%;font-size:22px;text-decoration:none;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.logo i{display:inline-block;width:14px;height:14px;background:var(--red)}
+.nav nav{display:flex;gap:22px;margin-left:auto;font-weight:600;font-size:15px}
+.nav nav a{text-decoration:none}
+.nav nav a:hover{color:var(--red)}
+@media(max-width:760px){.nav nav{display:none}.nav .btn{margin-left:auto}}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.hero small{display:block;margin-top:18px;color:var(--mute);font-size:14px}
+.fan{position:relative;height:clamp(340px,40vw,500px)}
+.win{position:absolute;width:72%;background:var(--card);border:2px solid var(--line);box-shadow:0 24px 50px rgba(0,0,0,.18);transition:transform .4s ease}
+.win .bar{height:26px;border-bottom:2px solid var(--line);display:flex;align-items:center;gap:6px;padding:0 10px;font-size:11px;color:var(--mute)}
+.win .bar b{width:8px;height:8px;border-radius:50%;background:var(--soft);border:1px solid var(--mute)}
+.win .bar span{margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.win.w1{left:0;top:6%;transform:rotate(-4deg)}
+.win.w2{right:0;top:0;transform:rotate(3deg)}
+.win.w3{left:14%;bottom:0;transform:rotate(-1deg);z-index:2}
+.fan:hover .w1{transform:rotate(-6deg) translateX(-10px)}
+.fan:hover .w2{transform:rotate(5deg) translateX(10px)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+/* strip */
+.strip{background:var(--ink);color:var(--bg)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.strip strong{display:block;font-stretch:112%;font-size:22px}
+.strip span{font-size:15px;opacity:.75}
+@media(max-width:860px){.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* work */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
+.card{border:2px solid var(--line);background:var(--card);text-decoration:none;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-bottom:2px solid var(--line)}
+.card div{padding:20px;display:flex;flex-direction:column;gap:6px;flex-grow:1}
+.card .tag{font-size:13px;color:var(--mute)}
+.card .go{margin-top:auto;padding-top:10px;font-weight:700;color:var(--red)}
+.card:hover h3{text-decoration:underline}
+@media(max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}}
+/* pricing */
+.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
+.plan{border:2px solid var(--line);padding:28px;display:flex;flex-direction:column;gap:14px;background:var(--card)}
+.plan.pop{border-color:var(--red);box-shadow:8px 8px 0 var(--red)}
+.plan .name{font-weight:700;font-size:15px}
+.plan .pop-tag{align-self:flex-start;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:3px 10px}
+.plan .amt{font-stretch:112%;font-weight:800;font-size:52px;line-height:1;white-space:nowrap}
+.plan ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;flex-grow:1}
+.plan li{padding-left:22px;position:relative}
+.plan li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;background:var(--red)}
+.care{margin-top:24px;border:2px solid var(--line);padding:22px 28px;display:flex;gap:16px 32px;align-items:center;flex-wrap:wrap;background:var(--soft)}
+.care .amt{font-stretch:112%;font-weight:800;font-size:32px;white-space:nowrap}
+.care p{flex:1 1 320px;color:var(--mute)}
+@media(max-width:900px){.prices{grid-template-columns:minmax(0,1fr)}}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:40px}
+.step .n{font-stretch:125%;font-weight:900;font-size:64px;line-height:1;color:var(--red)}
+.step h3{margin:12px 0 6px}
+.step p{color:var(--mute)}
+.pay{margin-top:32px;font-weight:600}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+/* faq */
+.faq{margin-top:32px;border-top:2px solid var(--line)}
+details{border-bottom:2px solid var(--line)}
+summary{cursor:pointer;padding:20px 0;font-weight:700;font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--red);font-size:26px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{padding:0 0 22px;color:var(--mute);max-width:760px}
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px)}
+form{display:flex;flex-direction:column;gap:16px}
+label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:inherit;font-size:16px;padding:13px 14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:0}
+textarea{min-height:110px;resize:vertical}
+.note{font-size:15px;min-height:1.4em}
+.note.ok{color:#0a7a35}.note.err{color:var(--red)}
+.mail{font-size:clamp(22px,3vw,32px);font-weight:800;font-stretch:112%;word-break:break-word}
+@media(max-width:860px){.contact{grid-template-columns:minmax(0,1fr)}}
+/* free mockup offer */
+.offer{background:var(--ink);color:var(--bg)}
+.offer-box{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px clamp(28px,4vw,64px);align-items:center}
+.offer .pop-tag{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:3px 10px}
+.offer-steps{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:18px}
+.offer-steps li{counter-increment:s;display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:14px}
+.offer-steps li::before{content:counter(s);grid-row:span 2;font-stretch:125%;font-weight:900;font-size:40px;line-height:1;color:var(--red)}
+.offer-steps strong{font-size:18px}
+.offer-steps span{opacity:.75;font-size:15px}
+.offer-box>.btn{grid-column:1/-1;justify-self:start}
+@media(max-width:860px){.offer-box{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:6px solid var(--line);padding:28px max(5vw,16px);font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;gap:12px 32px;flex-wrap:wrap;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<header>
+<div class="nav">
+<a href="#top" class="logo"><i aria-hidden="true"></i>Bracialabs</a>
+<nav aria-label="Main">
+<a href="#work">Work</a>
+<a href="#pricing">Pricing</a>
+<a href="#process">Process</a>
+<a href="#faq">FAQ</a>
+</nav>
+<a href="#contact" class="btn red">Get a free mockup</a>
+</div>
+</header>
+
+<main id="top">
+
+<section class="band">
+<div class="wrap hero">
+<div>
+<h1>Websites that bring local businesses more calls.</h1>
+<p class="lede" style="margin-top:20px">Fast, modern landing pages for dentists, contractors, gyms and other local businesses. Fixed price, mobile-ready, live in about 5 days.</p>
+<div class="cta">
+<a href="#contact" class="btn red">Get a free mockup</a>
+<a href="#work" class="btn ghost">See our work</a>
+</div>
+<small>See your new homepage before you pay anything. No obligation.</small>
+</div>
+<div class="fan" aria-label="Three example websites by Bracialabs">
+<div class="win w1"><div class="bar"><b></b><b></b><b></b><span>summitridge-roofing.demo</span></div><img src="/websites/assets/roofer.jpg" alt="Roofing company demo website"></div>
+<div class="win w2"><div class="bar"><b></b><b></b><b></b><span>ironline-fitness.demo</span></div><img src="/websites/assets/gym.jpg" alt="Gym demo website"></div>
+<div class="win w3"><div class="bar"><b></b><b></b><b></b><span>brightsmile-dental.demo</span></div><img src="/websites/assets/dentist.jpg" alt="Dental clinic demo website"></div>
+</div>
+</div>
+</section>
+
+<section class="band strip" aria-label="Why Bracialabs">
+<div class="wrap">
+<div><strong>Fixed prices</strong><span>You know the cost before we start</span></div>
+<div><strong>About 5 days</strong><span>From first call to live website</span></div>
+<div><strong>Mobile-first</strong><span>Built for customers on their phones</span></div>
+<div><strong>Made to convert</strong><span>Clear call and booking buttons everywhere</span></div>
+</div>
+</section>
+
+<section class="band" id="work">
+<div class="wrap">
+<div class="rule"><h2>Recent work</h2></div>
+<p class="lede" style="margin-top:14px">Three sample sites for different kinds of business. Click one to see the full page, on desktop or phone.</p>
+<div class="cards">
+<a class="card" href="/demo/dentist/"><img src="/websites/assets/dentist.jpg" alt="" loading="lazy"><div><span class="tag">Dental clinic · Demo</span><h3>BrightSmile Dental</h3><p>Calm, trustworthy design with online appointment requests.</p><span class="go">View demo →</span></div></a>
+<a class="card" href="/demo/roofer/"><img src="/websites/assets/roofer.jpg" alt="" loading="lazy"><div><span class="tag">Roofing contractor · Demo</span><h3>Summit Ridge Roofing</h3><p>Bold page built around free inspections and storm-damage calls.</p><span class="go">View demo →</span></div></a>
+<a class="card" href="/demo/gym/"><img src="/websites/assets/gym.jpg" alt="" loading="lazy"><div><span class="tag">Gym &amp; fitness · Demo</span><h3>Ironline Fitness</h3><p>Energetic design with class lists, memberships and free-trial signup.</p><span class="go">View demo →</span></div></a>
+</div>
+</div>
+</section>
+
+<section class="band offer" id="mockup">
+<div class="wrap">
+<div class="offer-box">
+<div>
+<span class="pop-tag">Free, no obligation</span>
+<h2 style="margin-top:16px">See your new homepage before you pay a cent.</h2>
+<p class="lede" style="margin-top:14px;color:inherit;opacity:.85">Send us your business name and current website. We'll design a mockup of your new homepage within 48 hours, free.</p>
+</div>
+<ol class="offer-steps">
+<li><strong>Tell us about your business</strong><span>Takes 2 minutes with the form below.</span></li>
+<li><strong>Get your free mockup</strong><span>A real design for your business, in 48 hours.</span></li>
+<li><strong>Love it? We build it.</strong><span>Don't love it? You owe nothing.</span></li>
+</ol>
+<a href="#contact" class="btn red">Get my free mockup</a>
+</div>
+</div>
+</section>
+
+<section class="band" id="pricing" style="background:var(--soft)">
+<div class="wrap">
+<div class="rule"><h2>Simple, fixed pricing</h2></div>
+<p class="lede" style="margin-top:14px">One-time price in US dollars. No hidden fees.</p>
+<div class="prices">
+<div class="plan">
+<span class="name">Starter</span>
+<span class="amt">$299</span>
+<ul><li>One-page landing page</li><li>Looks great on phones</li><li>Contact form to your email</li><li>Click-to-call button</li></ul>
+<a href="#contact" class="btn ghost">Choose Starter</a>
+</div>
+<div class="plan pop">
+<span class="pop-tag">Most popular</span>
+<span class="name">Business</span>
+<span class="amt">$499</span>
+<ul><li>Everything in Starter</li><li>Booking or call-request button</li><li>Professional photos added</li><li>We write the text for you</li></ul>
+<a href="#contact" class="btn red">Choose Business</a>
+</div>
+<div class="plan">
+<span class="name">Premium</span>
+<span class="amt">$799</span>
+<ul><li>Up to 3 pages</li><li>Basic Google search setup (SEO)</li><li>Google Maps and business hours</li><li>Two rounds of changes</li></ul>
+<a href="#contact" class="btn ghost">Choose Premium</a>
+</div>
+</div>
+<div class="care">
+<span class="amt">$49<span style="font-size:16px;font-weight:600"> /month</span></span>
+<p><strong style="color:var(--ink)">Website care plan.</strong> Hosting, small text and photo changes, and we keep your site running smoothly. Cancel anytime.</p>
+<a href="#contact" class="btn ghost">Add care plan</a>
+</div>
+</div>
+</section>
+
+<section class="band" id="process">
+<div class="wrap">
+<div class="rule"><h2>How it works</h2></div>
+<div class="steps">
+<div class="step"><div class="n">1</div><h3>Free call</h3><p>15 minutes on Zoom or Google Meet. Tell us about your business and goals.</p></div>
+<div class="step"><div class="n">2</div><h3>Design</h3><p>We design your page in 3–5 days using your logo, photos and services.</p></div>
+<div class="step"><div class="n">3</div><h3>Review</h3><p>You check it on your phone and computer. We make your changes.</p></div>
+<div class="step"><div class="n">4</div><h3>Go live</h3><p>Your site goes live on your own domain, ready for customers.</p></div>
+</div>
+<p class="pay">Payment: 50% to start, 50% after you approve the final site.</p>
+</div>
+</section>
+
+<section class="band" id="faq" style="background:var(--soft)">
+<div class="wrap">
+<div class="rule"><h2>Questions</h2></div>
+<div class="faq">
+<details><summary>Do I need to write the text or provide photos?</summary><p>No. On the Business and Premium plans we write the text for you. If you have your own photos we'll use them, otherwise we add professional photos that fit your business.</p></details>
+<details><summary>Can I use my existing domain name?</summary><p>Yes. We connect the new site to the domain you already own, or help you buy one.</p></details>
+<details><summary>What happens after the site is live?</summary><p>It's yours. You can add our $49/month care plan for hosting and small changes, or manage it yourself.</p></details>
+<details><summary>Where are you based?</summary><p>Bracialabs is a small web studio based in India, working with businesses in the US and worldwide. We're available for calls in your morning, and we reply to emails within one business day.</p></details>
+<details><summary>How do I pay?</summary><p>By secure online payment in US dollars. You pay 50% to start and the rest only after you approve the finished site.</p></details>
+</div>
+</div>
+</section>
+
+<section class="band" id="contact">
+<div class="wrap contact">
+<div>
+<div class="rule"><h2>Let's build your website</h2></div>
+<p class="lede" style="margin-top:16px">Tell us a little about your business. We'll send your free homepage mockup within 48 hours, with a fixed quote.</p>
+<p style="margin-top:28px;color:var(--mute)">Or email us directly</p>
+<p class="mail">hello@bracialabs.com</p>
+</div>
+<form id="quote" novalidate>
+<label for="f-name">Your name<input id="f-name" name="name" type="text" autocomplete="name" required></label>
+<label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+<label for="f-biz">Business name and website (if any)<input id="f-biz" name="business" type="text"></label>
+<label for="f-plan">Interested in<select id="f-plan" name="plan"><option>Free homepage mockup</option><option>Not sure yet</option><option>Starter – $299</option><option>Business – $499</option><option>Premium – $799</option></select></label>
+<label for="f-msg">Anything else?<textarea id="f-msg" name="message"></textarea></label>
+<button type="submit" class="btn red">Send my request</button>
+<p class="note" id="f-note" role="status"></p>
+</form>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="wrap">
+<span>© 2026 Bracialabs · Websites for local businesses</span>
+<span>hello@bracialabs.com</span>
+</div>
+</footer>
+
+<script>
+{
+  // Paste your free Web3Forms access key here once you have it.
+  const FORM_KEY = "";
+  const form = document.getElementById('quote');
+  const note = document.getElementById('f-note');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = form.name.value.trim(), email = form.email.value.trim();
+    if (!name || !/^\S+@\S+\.\S+$/.test(email)) {
+      note.className = 'note err';
+      note.textContent = 'Please add your name and a valid email.';
+      return;
+    }
+    if (!FORM_KEY) {
+      note.className = 'note err';
+      note.textContent = 'The form is not connected yet. Please email hello@bracialabs.com.';
+      return;
+    }
+    note.className = 'note';
+    note.textContent = 'Sending…';
+    try {
+      const data = new FormData(form);
+      data.append('access_key', FORM_KEY);
+      data.append('subject', 'New website request from bracialabs.com');
+      const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data });
+      const out = await res.json();
+      if (out.success) {
+        form.reset();
+        note.className = 'note ok';
+        note.textContent = "Thanks! We'll reply within one business day.";
+      } else { throw new Error(); }
+    } catch (err) {
+      note.className = 'note err';
+      note.textContent = "Couldn't send right now. Please email hello@bracialabs.com.";
+    }
+  });
+}
+</script>
+</body>
+</html>
